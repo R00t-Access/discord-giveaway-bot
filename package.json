@@ -1,0 +1,22 @@
+{
+  "name": "discord-giveaway-bot",
+  "version": "1.0.0",
+  "description": "Portfolio Discord giveaway bot — timed giveaways, button entry, auto draw, reroll",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "check": "node --check index.js && node --check deploy-commands.js && node --check commands/giveaway.js && node --check utils/giveawayStore.js && node --check utils/drawWinners.js",
+    "test": "node --test test/drawWinners.test.js test/giveawayStore.test.js"
+  },
+  "keywords": ["discord", "bot", "giveaway", "discord.js"],
+  "author": "Root",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^16.4.7"
+  }
+}
