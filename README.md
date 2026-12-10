@@ -5,9 +5,23 @@ A ready-to-deploy Discord giveaway bot. Timed giveaways with button entry, autom
 **No coding required.** Configure via `.env` and `config.json`.
 
 
-> BotBench **Lite** (free) — giveaways with button entry & auto-draw. Want entry requirements, concurrent giveaways, Docker + DB? See the Pro edition on BotBench.
+> RootBench **Lite** (free) — giveaways with button entry & auto-draw.
 >
 > Not affiliated with or endorsed by Discord Inc.
+
+## Upgrade to Pro
+
+Pro adds:
+
+- Entry requirements: required role and minimum account age
+- Concurrent giveaways with a configurable max and `/giveaway list`
+- SQLite or Postgres storage instead of JSON files
+- Docker, Railway, and Render deploy configs
+
+**[Get Giveaway Bot Pro — $9](https://rootbench.gumroad.com/l/abksfl)**
+
+Browse the [full RootBench store](https://rootbench.gumroad.com) or grab every Pro bot in the [All-Access Bundle — $39](https://rootbench.gumroad.com/l/mtlwwp).
+
 ## Features
 
 | Command | What it does |
