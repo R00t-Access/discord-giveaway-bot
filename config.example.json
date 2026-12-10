@@ -1,0 +1,15 @@
+{
+  "embedColor": "#E91E63",
+  "embedColorEnded": "#95A5A6",
+  "minDurationSeconds": 10,
+  "maxWinners": 20,
+  "messages": {
+    "entered": "You are entered! Good luck.",
+    "left": "You left the giveaway.",
+    "won": "Congratulations {winners}! You won **{prize}**!",
+    "noEntrants": "Giveaway for **{prize}** ended with no entrants."
+  },
+  "features": {
+    "allowLeave": true
+  }
+}

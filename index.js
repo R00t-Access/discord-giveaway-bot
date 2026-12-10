@@ -7,6 +7,7 @@ const path = require('path');
 const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
 const { GiveawayStore } = require('./utils/giveawayStore');
 const { drawWinners } = require('./utils/drawWinners');
+const { loadConfig, parseColor } = require('./utils/config');
 const giveawayCmd = require('./commands/giveaway');
 
 const token = process.env.DISCORD_TOKEN;
@@ -15,10 +16,14 @@ if (!token) {
   process.exit(1);
 }
 
+const config = loadConfig(__dirname);
+
 const client = new Client({
   intents: [GatewayIntentBits.Guilds],
 });
 
+client.config = config;
+client.embedColor = parseColor(config.embedColor, 0xe91e63);
 client.commands = new Collection();
 client.giveaways = new GiveawayStore(path.join(__dirname, 'data', 'giveaways.json'));
 client._timers = new Map();
@@ -116,7 +121,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
         const g = client.giveaways.get(id);
         await updateGiveawayMessage(g);
-        return interaction.reply({ content: 'You are entered! Good luck.', ephemeral: true });
+        return interaction.reply({ content: config.messages?.entered || 'You are entered! Good luck.', ephemeral: true });
       }
 
       if (action === 'leave') {
@@ -126,7 +131,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
         const g = client.giveaways.get(id);
         await updateGiveawayMessage(g);
-        return interaction.reply({ content: 'You left the giveaway.', ephemeral: true });
+        return interaction.reply({ content: config.messages?.left || 'You left the giveaway.', ephemeral: true });
       }
     }
   } catch (err) {
